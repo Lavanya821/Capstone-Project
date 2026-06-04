@@ -1,0 +1,19 @@
+.answer-card { position: relative; }
+.answer-card.accepted { border-color: var(--success); }
+.accepted-badge { position: absolute; top: -1px; right: 1rem; background: var(--success); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 0 0 6px 6px; }
+
+.answer-content { display: flex; gap: 1.25rem; }
+.answer-body { flex: 1; min-width: 0; }
+.answer-text { white-space: pre-wrap; line-height: 1.7; color: var(--text); }
+
+.ai-summary { margin-top: 0.75rem; padding: 0.75rem 1rem; background: rgba(188,140,255,0.08); border: 1px solid rgba(188,140,255,0.2); border-radius: var(--radius); }
+.ai-label { font-size: 0.75rem; font-weight: 600; color: var(--ai); display: block; margin-bottom: 0.3rem; }
+.ai-summary p { font-size: 0.88rem; color: var(--text2); }
+
+.answer-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 0.5rem; }
+.answer-meta { font-size: 0.8rem; color: var(--text2); display: flex; gap: 0.75rem; }
+.answer-meta strong { color: var(--text); }
+.answer-actions { display: flex; gap: 0.4rem; }
+
+.accept-btn { margin-top: 0.5rem; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--success); background: none; color: var(--success); font-size: 1rem; transition: all var(--t); }
+.accept-btn:hover { background: var(--success); color: #fff; }

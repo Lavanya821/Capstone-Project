@@ -1,0 +1,97 @@
+.layout {
+  display: grid;
+  grid-template-areas:
+    "topbar topbar"
+    "sidebar main";
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 60px 1fr;
+  min-height: 100vh;
+}
+
+/* ── Topbar ── */
+.topbar {
+  grid-area: topbar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
+
+.sidebar-toggle {
+  background: none; border: none; color: var(--text2);
+  font-size: 1.1rem; padding: 0.3rem; border-radius: 4px;
+  transition: all var(--t);
+}
+.sidebar-toggle:hover { background: var(--surface); color: var(--text); }
+
+.brand { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand-logo { font-size: 1.2rem; }
+.brand-ai { color: var(--ai); }
+
+.user-badge { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--text2); }
+.role-dot { width: 8px; height: 8px; border-radius: 50%; }
+.role-dot.role-admin { background: var(--danger); }
+.role-dot.role-moderator { background: var(--warning); }
+.role-dot.role-user { background: var(--success); }
+
+/* ── Sidebar ── */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: width 0.25s ease;
+}
+.sidebar.open  { width: 220px; }
+.sidebar.closed { width: 56px; }
+
+.sidebar-nav { display: flex; flex-direction: column; padding: 0.75rem 0.5rem; gap: 2px; }
+
+.sidebar-link {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.55rem 0.75rem; border-radius: var(--radius);
+  color: var(--text2); font-size: 0.88rem; font-weight: 500;
+  transition: all var(--t); white-space: nowrap;
+}
+.sidebar-link:hover { background: var(--surface); color: var(--text); text-decoration: none; }
+.sidebar-link.active { background: rgba(88,166,255,0.12); color: var(--primary); }
+
+.nav-icon { font-size: 1rem; flex-shrink: 0; }
+
+.sidebar-footer { padding: 1rem 0.75rem; border-top: 1px solid var(--border); }
+.sidebar-user { display: flex; align-items: center; gap: 0.65rem; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--primary-dim); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+}
+.sidebar-username { font-size: 0.85rem; font-weight: 500; }
+.sidebar-role { font-size: 0.72rem; }
+.role-text-admin { color: var(--danger); }
+.role-text-moderator { color: var(--warning); }
+.role-text-user { color: var(--success); }
+
+/* ── Main ── */
+.main-content {
+  grid-area: main;
+  overflow-y: auto;
+  height: calc(100vh - 60px);
+  padding: 1.75rem 2rem;
+}
+
+@media (max-width: 768px) {
+  .layout { grid-template-areas: "topbar" "main"; grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .main-content { height: calc(100vh - 60px); padding: 1rem; }
+}
